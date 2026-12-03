@@ -1,0 +1,29 @@
+
+class Selector(Node):
+    def __init__(self, children):
+        self.children = children
+
+    def run(self, npc):
+        for child in self.children:
+            result = child.run(npc)
+
+            if result is not None and result is not False:
+                return result
+
+        return "IDLE"
+
+
+class Sequence(Node):
+    def __init__(self, children):
+        self.children = children
+
+    def run(self, npc):
+        result = None
+
+        for child in self.children:
+            result = child.run(npc)
+
+            if result is None or result is False:
+                return None
+
+        return result
